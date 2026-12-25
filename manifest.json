@@ -1,0 +1,16 @@
+{
+  "name": "FINALLY · 花莉廚房 iPad POS",
+  "short_name": "FINALLY POS",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0D1117",
+  "theme_color": "#0D1117",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
