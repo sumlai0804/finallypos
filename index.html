@@ -221,13 +221,6 @@
  white-space: pre-wrap;
  }
  </style>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="FINALLY POS" />
-  <meta name="theme-color" content="#0D1117" />
-  <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="apple-touch-icon" href="assets/logo.png" />
-  <link rel="manifest" href="manifest.json" />
 </head>
 <body class="min-h-screen flex flex-col">
  <noscript><div style="padding:16px;background:#FBEAEA;color:#7F2D2D;font-weight:bold;">Please enable JavaScript to use FINALLY · 花莉廚房 POS.</div></noscript>
@@ -586,6 +579,61 @@
  <p class="text-xs text-[#6C726D]">Manage Google Sheets sync, Wi-Fi thermal printer, official menu items, and local data</p>
  </div>
 
+ <!-- Menu Management -->
+ <div class="bg-white border border-[#E5DED1] rounded-2xl p-5 shadow-sm space-y-4">
+ <div class="flex flex-wrap items-center justify-between gap-2">
+ <div>
+ <h3 class="text-base font-bold text-[#1F2421] flex items-center gap-2">
+ <i data-lucide="book-open" class="w-5 h-5 text-[#1E3A2F]"></i>
+ Menu Manager
+ </h3>
+ <p class="text-xs text-[#6C726D] mt-0.5">Loaded <strong id="settings-total-items">62</strong> FINALLY · 花莉廚房 menu items · <span id="menu-cloud-status" class="font-semibold text-[#1E3A2F]">Cloud Sync Ready</span></p>
+ </div>
+ <div class="flex flex-wrap gap-2">
+ <button type="button" id="btn-sync-menu-cloud" class="touch-btn px-3 py-2 rounded-xl bg-[#F9F1E7] border border-[#E5D2B8] text-[#8F5B28] text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              Sync Cloud Menu
+            </button>
+            <button type="button" id="btn-add-category" class="touch-btn px-3.5 py-2 rounded-xl bg-white border border-[#1E3A2F] text-[#1E3A2F] text-sm font-semibold flex items-center gap-1.5">
+              <i data-lucide="folder-plus" class="w-4 h-4"></i>
+              Add Category
+            </button>
+            <button type="button" id="btn-add-menu-item" class="touch-btn px-3.5 py-2 rounded-xl bg-[#1E3A2F] text-white text-sm font-semibold flex items-center gap-1.5">
+ <i data-lucide="plus" class="w-4 h-4"></i>
+ Add Item
+ </button>
+ <button type="button" id="btn-reset-menu" class="touch-btn px-3 py-2 rounded-xl bg-white border border-[#E5DED1] text-xs font-semibold text-[#6C726D] hover:text-[#B43F3F]">
+ Reset Official Menu
+ </button>
+ </div>
+ </div>
+
+ <div class="flex flex-wrap items-center gap-2">
+ <select id="settings-menu-cat-filter" class="px-3 py-2 text-sm bg-[#F7F4EE] border border-[#E5DED1] rounded-xl font-medium">
+ <option value="ALL">All Categories</option>
+ </select>
+ <span id="settings-menu-count" class="text-xs text-[#6C726D]"></span>
+ </div>
+        <div id="settings-custom-cats-bar" class="hidden flex-wrap items-center gap-1.5 text-xs"></div>
+
+ <div class="overflow-x-auto border border-[#E5DED1] rounded-xl">
+ <table class="w-full text-sm text-left">
+ <thead class="bg-[#F7F4EE] text-[#4A504C] text-xs font-bold uppercase">
+ <tr>
+ <th class="px-3 py-2.5">Category</th>
+ <th class="px-3 py-2.5">English Name</th>
+ <th class="px-3 py-2.5">Chinese (Aux)</th>
+ <th class="px-3 py-2.5 text-center">Schedule</th>
+ <th class="px-3 py-2.5 text-right">Price (HKD)</th>
+ <th class="px-3 py-2.5 text-center">Status</th>
+ <th class="px-3 py-2.5 text-right">Actions</th>
+ </tr>
+ </thead>
+ <tbody id="settings-menu-tbody" class="divide-y divide-[#F0EAE0] bg-white"></tbody>
+ </table>
+ </div>
+ </div>
+
  <!-- Google Sheets Live Sync Settings (Connected & Collapsed by default) -->
  <div class="bg-white border border-[#E5DED1] rounded-2xl p-4 shadow-sm space-y-3">
  <div class="flex flex-wrap items-center justify-between gap-3">
@@ -705,52 +753,6 @@
  Test Print Preview
  </button>
  </div>
- </div>
- </div>
-
- <!-- Menu Management -->
- <div class="bg-white border border-[#E5DED1] rounded-2xl p-5 shadow-sm space-y-4">
- <div class="flex flex-wrap items-center justify-between gap-2">
- <div>
- <h3 class="text-base font-bold text-[#1F2421] flex items-center gap-2">
- <i data-lucide="book-open" class="w-5 h-5 text-[#1E3A2F]"></i>
- Menu Manager
- </h3>
- <p class="text-xs text-[#6C726D] mt-0.5">Loaded <strong id="settings-total-items">57</strong> official FINALLY · 花莉廚房 menu items (edit prices or toggle availability anytime)</p>
- </div>
- <div class="flex flex-wrap gap-2">
- <button type="button" id="btn-add-menu-item" class="touch-btn px-3.5 py-2 rounded-xl bg-[#1E3A2F] text-white text-sm font-semibold flex items-center gap-1.5">
- <i data-lucide="plus" class="w-4 h-4"></i>
- Add Item
- </button>
- <button type="button" id="btn-reset-menu" class="touch-btn px-3 py-2 rounded-xl bg-white border border-[#E5DED1] text-xs font-semibold text-[#6C726D] hover:text-[#B43F3F]">
- Reset Official Menu
- </button>
- </div>
- </div>
-
- <div class="flex flex-wrap items-center gap-2">
- <select id="settings-menu-cat-filter" class="px-3 py-2 text-sm bg-[#F7F4EE] border border-[#E5DED1] rounded-xl font-medium">
- <option value="ALL">All Categories</option>
- </select>
- <span id="settings-menu-count" class="text-xs text-[#6C726D]"></span>
- </div>
-
- <div class="overflow-x-auto border border-[#E5DED1] rounded-xl">
- <table class="w-full text-sm text-left">
- <thead class="bg-[#F7F4EE] text-[#4A504C] text-xs font-bold uppercase">
- <tr>
- <th class="px-3 py-2.5">Category</th>
- <th class="px-3 py-2.5">English Name</th>
- <th class="px-3 py-2.5">Chinese (Aux)</th>
- <th class="px-3 py-2.5 text-center">Schedule</th>
- <th class="px-3 py-2.5 text-right">Price (HKD)</th>
- <th class="px-3 py-2.5 text-center">Status</th>
- <th class="px-3 py-2.5 text-right">Actions</th>
- </tr>
- </thead>
- <tbody id="settings-menu-tbody" class="divide-y divide-[#F0EAE0] bg-white"></tbody>
- </table>
  </div>
  </div>
 
@@ -1005,7 +1007,38 @@
  </div>
  </div>
 
- <!-- ==================== MODAL: VOID ORDER ==================== -->
+ <!-- ==================== MODAL: ADD CATEGORY ==================== -->
+  <div id="modal-add-category" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[1px] items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-[#E5DED1] w-full max-w-md overflow-hidden">
+      <div class="p-4 border-b border-[#E5DED1] flex items-center justify-between bg-[#FCFBF8]">
+        <h3 class="text-base font-bold text-[#1F2421]">Add New Category</h3>
+        <button type="button" data-close-modal="modal-add-category" class="w-9 h-9 rounded-full hover:bg-[#F0EAE0] flex items-center justify-center text-[#6C726D]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="add-category-form" class="p-4 space-y-3">
+        <div>
+          <label for="new-cat-name" class="block text-xs font-semibold text-[#4A504C] mb-1">Category Name</label>
+          <input id="new-cat-name" type="text" placeholder="e.g. DESSERT, PASTRY, MATCHA" maxlength="24" class="w-full px-3 py-2 text-sm border border-[#E5DED1] rounded-xl uppercase" required />
+        </div>
+        <div>
+          <label for="new-cat-type" class="block text-xs font-semibold text-[#4A504C] mb-1">Type &amp; Printer Station</label>
+          <select id="new-cat-type" class="w-full px-3 py-2 text-sm border border-[#E5DED1] rounded-xl bg-white">
+            <option value="food-kitchen">Food (Promo Eligible) → Kitchen Bar</option>
+            <option value="food-sandwich">Food (Promo Eligible) → Sandwich Bar</option>
+            <option value="addon-kitchen">Add On (No Drink Promo) → Kitchen Bar</option>
+            <option value="drink-bar">Drink → Bar (水吧)</option>
+          </select>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close-modal="modal-add-category" class="touch-btn px-4 py-2 rounded-xl border border-[#E5DED1] text-sm font-semibold">Cancel</button>
+          <button type="submit" class="touch-btn px-5 py-2 rounded-xl bg-[#1E3A2F] text-white text-sm font-semibold">Create Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VOID ORDER ==================== -->
  <div id="modal-void" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[1px] items-center justify-center p-4">
  <div class="bg-white rounded-2xl shadow-2xl border border-[#E5DED1] w-full max-w-sm overflow-hidden">
  <div class="p-4 border-b border-[#E5DED1] bg-[#FBEAEA]">
@@ -1051,15 +1084,60 @@
  menu: 'finally_pos_v2_menu',
  orders: 'finally_pos_v2_orders',
  settings: 'finally_pos_v2_settings',
- queue: 'finally_pos_v2_queue'
+ queue: 'finally_pos_v2_queue',
+      customCategories: 'finally_pos_v2_custom_categories'
  };
 
  const DEFAULT_SHEET_VIEW_URL = 'https://docs.google.com/spreadsheets/d/17rD64B9wN3cUXf9n0j1fzdfFPae0eMlojgrHz5DA6-U/edit';
  const DEFAULT_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzXl8O-QMPkL0S4ZleH5OFpiYS3TTftwdXHWgLppLYTsp9DGJKYHophO7gYcBidGqPNaA/exec';
 
- const APPS_SCRIPT_CODE = `// FINALLY · 花莉廚房 iPad POS — Google Sheets Auto Sync Script (Code.gs)
+ const APPS_SCRIPT_CODE = `// FINALLY · 花莉廚房 POS — Google Sheets Auto Sync Script (Orders + Cloud Menu)
 function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var action = (e && e.parameter && e.parameter.action) ? String(e.parameter.action) : '';
+
+  if (action === 'getMenu') {
+    var menuSheet = ss.getSheetByName('Menu');
+    var catSheet = ss.getSheetByName('Categories');
+    var menu = [];
+    if (menuSheet && menuSheet.getLastRow() > 1) {
+      var mRows = menuSheet.getRange(2, 1, menuSheet.getLastRow() - 1, 9).getValues();
+      for (var i = 0; i < mRows.length; i++) {
+        var r = mRows[i];
+        if (!String(r[0]).trim() && !String(r[2]).trim()) continue;
+        var extra = {};
+        if (r[8]) {
+          try { extra = JSON.parse(String(r[8])); } catch (err) {}
+        }
+        var item = Object.assign({}, extra, {
+          id: String(r[0]).trim() || ('sheet-' + (i + 2)),
+          category: String(r[1]).trim(),
+          nameEn: String(r[2]).trim(),
+          nameZh: String(r[3]).trim(),
+          price: Number(r[4]) || 0,
+          available: !(r[5] === false || String(r[5]).toUpperCase() === 'FALSE'),
+          weekendOnly: (r[6] === true || String(r[6]).toUpperCase() === 'TRUE'),
+          desc: String(r[7] || '').trim()
+        });
+        menu.push(item);
+      }
+    }
+    var customCategories = [];
+    if (catSheet && catSheet.getLastRow() > 1) {
+      var cRows = catSheet.getRange(2, 1, catSheet.getLastRow() - 1, 3).getValues();
+      for (var j = 0; j < cRows.length; j++) {
+        var cr = cRows[j];
+        if (!String(cr[0]).trim()) continue;
+        customCategories.push({
+          name: String(cr[0]).trim().toUpperCase(),
+          group: String(cr[1] || 'food').trim(),
+          station: String(cr[2] || 'kitchen').trim()
+        });
+      }
+    }
+    return jsonOut({ ok: true, menu: menu, customCategories: customCategories });
+  }
+
   var ordersSheet = ss.getSheetByName('Orders');
   var today = Utilities.formatDate(new Date(), 'Asia/Hong_Kong', 'yyyy-MM-dd');
   var todayRevenue = 0;
@@ -1075,9 +1153,7 @@ function doGet(e) {
       }
     }
   }
-  return ContentService
-    .createTextOutput(JSON.stringify({ ok: true, today: today, todayOrders: todayOrders, todayRevenue: todayRevenue }))
-    .setMimeType(ContentService.MimeType.JSON);
+  return jsonOut({ ok: true, today: today, todayOrders: todayOrders, todayRevenue: todayRevenue });
 }
 
 function doPost(e) {
@@ -1091,6 +1167,43 @@ function doPost(e) {
 
     if (data.action === 'ping') {
       return jsonOut({ ok: true, message: 'FINALLY POS Connected' });
+    }
+
+    if (data.action === 'saveMenu') {
+      var menuSheet = ss.getSheetByName('Menu') || ss.insertSheet('Menu');
+      var mHeader = ['id', 'category', 'nameEn', 'nameZh', 'price', 'available', 'weekendOnly', 'desc', 'extraJson'];
+      var baseKeys = { id:1, category:1, nameEn:1, nameZh:1, price:1, available:1, weekendOnly:1, desc:1 };
+      var mList = Array.isArray(data.menu) ? data.menu : [];
+      var mRows = [mHeader].concat(mList.map(function(it) {
+        var extra = {};
+        Object.keys(it || {}).forEach(function(k) {
+          if (!baseKeys[k]) extra[k] = it[k];
+        });
+        return [
+          it.id || '',
+          it.category || '',
+          it.nameEn || '',
+          it.nameZh || '',
+          Number(it.price) || 0,
+          it.available !== false,
+          !!it.weekendOnly,
+          it.desc || '',
+          Object.keys(extra).length ? JSON.stringify(extra) : ''
+        ];
+      }));
+      menuSheet.clearContents();
+      menuSheet.getRange(1, 1, mRows.length, 9).setValues(mRows);
+
+      var catSheet = ss.getSheetByName('Categories') || ss.insertSheet('Categories');
+      var cHeader = ['name', 'group', 'station'];
+      var cList = Array.isArray(data.customCategories) ? data.customCategories : [];
+      var cRows = [cHeader].concat(cList.map(function(c) {
+        return [c.name || '', c.group || 'food', c.station || 'kitchen'];
+      }));
+      catSheet.clearContents();
+      catSheet.getRange(1, 1, cRows.length, 3).setValues(cRows);
+
+      return jsonOut({ ok: true, itemCount: mList.length, categoryCount: cList.length });
     }
 
     if (data.action === 'addOrder') {
@@ -1167,7 +1280,7 @@ function doPost(e) {
 
     return jsonOut({ ok: false, error: 'Unknown action' });
   } catch (err) {
-    return jsonOut({ ok: false, error: String(err) });
+    return jsonOut({ ok: false, error: err.message });
   } finally {
     lock.releaseLock();
   }
@@ -1210,7 +1323,18 @@ function jsonOut(obj) {
  'TEA':         { card: 'bg-[#D1FAE5] border-[#34D399]', badge: 'bg-[#065F46] text-white', dot: '#2DD4BF' },
  'SODA/JUICE':  { card: 'bg-[#E0F2FE] border-[#7DD3FC]', badge: 'bg-[#0284C7] text-white', dot: '#38BDF8' }
  };
- const getCatStyle = (cat) => CATEGORY_STYLES[cat] || { card: 'bg-[#1D2220] border-[#323A36]', badge: 'bg-[#2B322F] text-[#CBD2CE]', dot: '#9CA5A0' };
+ const CUSTOM_CAT_PALETTE = [
+      { card: 'bg-[#E0F2FE] border-[#38BDF8]', badge: 'bg-[#0369A1] text-white', dot: '#38BDF8' },
+      { card: 'bg-[#EDE9FE] border-[#A78BFA]', badge: 'bg-[#5B21B6] text-white', dot: '#A78BFA' },
+      { card: 'bg-[#CCFBF1] border-[#2DD4BF]', badge: 'bg-[#115E59] text-white', dot: '#2DD4BF' },
+      { card: 'bg-[#DBEAFE] border-[#60A5FA]', badge: 'bg-[#1D4ED8] text-white', dot: '#60A5FA' },
+      { card: 'bg-[#FCE7F3] border-[#F472B6]', badge: 'bg-[#9D174D] text-white', dot: '#F472B6' }
+    ];
+    const getCatStyle = (cat) => {
+      if (CATEGORY_STYLES[cat]) return CATEGORY_STYLES[cat];
+      const idx = Math.max(0, (state.customCategories || []).findIndex(c => c.name === cat));
+      return CUSTOM_CAT_PALETTE[idx % CUSTOM_CAT_PALETTE.length];
+    };
 
  const PAYMENT_METHODS = [
       { id: 'octopus', label: 'Octopus' },
@@ -1403,7 +1527,11 @@ function jsonOut(obj) {
  view: 'order',
  menuMode: detectDefaultMenuMode(),
  autoPromo: true,
- activeCategory: 'ALL',
+ customCategories: (() => {
+        const list = loadStorage(STORAGE_KEYS.customCategories, []);
+        return Array.isArray(list) ? list.filter(c => c && c.name) : [];
+      })(),
+      activeCategory: 'ALL',
  summaryItemFilter: 'ALL',
  searchQuery: '',
  orderType: 'dine-in',
@@ -1534,20 +1662,47 @@ function jsonOut(obj) {
  }
 
  // Keep internal Chinese group key for Google Sheets SUMIFS formula compatibility
- function getItemGroupForSheet(category) {
- if (DRINK_CATS.includes(category)) return '飲品';
+ function getCustomCatObj(cat) {
+      return (state.customCategories || []).find(c => c.name === cat) || null;
+    }
+    function isDrinkCategory(cat) {
+      if (DRINK_CATS.includes(cat)) return true;
+      const custom = getCustomCatObj(cat);
+      return !!(custom && custom.group === 'drink');
+    }
+    function isFoodPromoCategory(cat) {
+      if (FOOD_PROMO_CATS.includes(cat)) return true;
+      const custom = getCustomCatObj(cat);
+      return !!(custom && custom.group === 'food');
+    }
+    function getAllCategories() {
+      const names = [...CATEGORIES];
+      (state.customCategories || []).forEach(c => {
+        if (c && c.name && !names.includes(c.name)) names.push(c.name);
+      });
+      return names;
+    }
+    function getAllDrinkCategories() {
+      const names = [...DRINK_CATS];
+      (state.customCategories || []).forEach(c => {
+        if (c && c.group === 'drink' && !names.includes(c.name)) names.push(c.name);
+      });
+      return names;
+    }
+    function getItemGroupForSheet(category) {
+ if (isDrinkCategory(category)) return '飲品';
  if (category === 'ADD ON') return '加餸';
  return '食品';
  }
 
  function getItemGroupEn(category) {
- if (DRINK_CATS.includes(category)) return 'Drinks';
+ if (isDrinkCategory(category)) return 'Drinks';
  if (category === 'ADD ON') return 'Add-on';
  return 'Food';
  }
 
  function getItemUnit(category) {
- return DRINK_CATS.includes(category) ? 'cups' : 'pcs';
+ return isDrinkCategory(category) ? 'cups' : 'pcs';
  }
 
  function showToast(msg, type = 'info') {
@@ -1791,7 +1946,7 @@ function jsonOut(obj) {
  const subtotal = state.cart.reduce((sum, line) => sum + line.unitPrice * line.qty, 0);
 
  const foodSlots = state.cart.reduce((sum, line) => {
- return FOOD_PROMO_CATS.includes(line.category) ? sum + line.qty : sum;
+ return isFoodPromoCategory(line.category) ? sum + line.qty : sum;
  }, 0);
 
  let promoDiscountAmt = 0;
@@ -1802,7 +1957,7 @@ function jsonOut(obj) {
  if (state.autoPromo && foodSlots > 0) {
  const drinks = [];
  state.cart.forEach((line, idx) => {
- if (!DRINK_CATS.includes(line.category)) return;
+ if (!isDrinkCategory(line.category)) return;
  const isFreeEligible = state.menuMode === 'weekday' && !!line.weekdayFreeEligible;
  const potentialSaving = isFreeEligible ? line.basePrice : Math.round(line.basePrice * 0.5);
  for (let q = 0; q < line.qty; q++) {
@@ -1914,16 +2069,17 @@ function jsonOut(obj) {
  // ==================== ORDER VIEW RENDERING ====================
  function renderCategoryBar() {
  const bar = document.getElementById('category-bar');
- const foodCats = ['ALL', ...FOOD_PROMO_CATS.filter(c => !(state.menuMode === 'weekday' && c === 'POTATOES')), 'ADD ON'];
- const drinkCats = ['ALL_DRINKS', ...DRINK_CATS];
+ const customFoodCats = (state.customCategories || []).filter(c => c.group !== 'drink').map(c => c.name);
+      const foodCats = ['ALL', ...FOOD_PROMO_CATS.filter(c => !(state.menuMode === 'weekday' && c === 'POTATOES')), 'ADD ON', ...customFoodCats];
+      const drinkCats = ['ALL_DRINKS', ...getAllDrinkCategories()];
 
  const makePill = (cat) => {
  let label = cat === 'ALL' ? 'ALL' : (cat === 'ALL_DRINKS' ? 'ALL DRINKS' : cat);
  if (cat === 'POTATOES') label = 'POTATOES (Weekend)';
  const active = state.activeCategory === cat ? 'active' : '';
- const dotHtml = CATEGORY_STYLES[cat]
- ? `<span class="inline-block w-2 h-2 rounded-full mr-1.5 shrink-0" style="background:${active ? '#FFFFFF' : CATEGORY_STYLES[cat].dot};"></span>`
- : '';
+ const dotHtml = (cat !== 'ALL' && cat !== 'ALL_DRINKS')
+          ? `<span class="inline-block w-2 h-2 rounded-full mr-1.5 shrink-0" style="background:${active ? '#FFFFFF' : getCatStyle(cat).dot};"></span>`
+          : '';
  return `<button type="button" data-cat="${escapeHTML(cat)}" class="category-pill ${active} touch-btn inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide border border-[#E5DED1] bg-white text-[#4A504C] shrink-0 transition-colors">${dotHtml}${escapeHTML(label)}</button>`;
  };
 
@@ -1956,7 +2112,7 @@ function jsonOut(obj) {
  if (!item.available) return false;
  if (isWeekday && item.weekendOnly) return false;
  const matchCat = state.activeCategory === 'ALL'
- || (state.activeCategory === 'ALL_DRINKS' && DRINK_CATS.includes(item.category))
+ || (state.activeCategory === 'ALL_DRINKS' && isDrinkCategory(item.category))
  || item.category === state.activeCategory;
  const pName = itemPrimaryName(item).toLowerCase();
  const zName = itemZhName(item).toLowerCase();
@@ -2198,7 +2354,7 @@ function jsonOut(obj) {
  });
  }
 
- if (DRINK_CATS.includes(item.category)) {
+ if (isDrinkCategory(item.category)) {
  const isHotOnly = item.tempMode === 'hot-only' || ['cof-1', 'cof-2', 'cof-5'].includes(item.id);
  const isIcedNoIce = item.tempMode === 'iced-no-ice' || item.id === 'cof-8';
  const isIcedOnly = item.tempMode === 'iced-only' || item.id === 'cof-4';
@@ -2365,12 +2521,12 @@ function jsonOut(obj) {
       }
 
       const promoPill = document.getElementById('mod-promo-pill');
-      if (DRINK_CATS.includes(item.category)) {
+      if (isDrinkCategory(item.category)) {
         promoPill.classList.remove('hidden');
         promoPill.textContent = state.menuMode === 'weekday'
           ? (item.weekdayFree || item.flavorGroup === 'soda' ? 'Weekday Free / 50% Off w/ Food' : '50% Off w/ Food')
           : 'Weekend 50% Off w/ Food';
-      } else if (FOOD_PROMO_CATS.includes(item.category)) {
+      } else if (isFoodPromoCategory(item.category)) {
         promoPill.classList.remove('hidden');
         promoPill.textContent = state.menuMode === 'weekday' ? 'Eligible for Free / 50% Drink' : 'Eligible for 50% Off Drink';
       } else {
@@ -2384,6 +2540,69 @@ function jsonOut(obj) {
       renderDrinkPairingSection();
       updateModifierPrice();
       openModal('modal-modifier');
+    }
+
+    function updateMenuCloudStatus(text, isError = false) {
+      const el = document.getElementById('menu-cloud-status');
+      if (!el) return;
+      el.textContent = text;
+      el.className = isError ? 'font-semibold text-[#B43F3F]' : 'font-semibold text-[#1E3A2F]';
+    }
+
+    async function syncMenuToCloud(silent = false) {
+      const url = (state.settings.sheetWebAppUrl || '').trim();
+      if (!url || !url.startsWith('https://')) {
+        updateMenuCloudStatus('Local Only');
+        return false;
+      }
+      updateMenuCloudStatus('Saving to Google Sheets...');
+      try {
+        const res = await postToAppsScript({
+          action: 'saveMenu',
+          menu: state.menu,
+          customCategories: state.customCategories
+        });
+        if (res && res.ok) {
+          updateMenuCloudStatus('Cloud Synced');
+          if (!silent) showToast('Menu saved to Google Sheets', 'success');
+          return true;
+        }
+        throw new Error((res && res.error) || 'Update Apps Script to enable menu sync');
+      } catch (err) {
+        updateMenuCloudStatus('Local Saved (Update Apps Script for Cloud)', true);
+        if (!silent) showToast(`Menu cloud sync needs updated Apps Script: ${err.message}`, 'info');
+        return false;
+      }
+    }
+
+    async function loadMenuFromCloud(silent = false) {
+      const url = (state.settings.sheetWebAppUrl || '').trim();
+      if (!url || !url.startsWith('https://')) return false;
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const resp = await fetch(`${url}${sep}action=getMenu`, { redirect: 'follow' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const json = await resp.json();
+        if (json && json.ok && Array.isArray(json.menu) && json.menu.length > 0) {
+          state.menu = json.menu;
+          if (Array.isArray(json.customCategories)) {
+            state.customCategories = json.customCategories.filter(c => c && c.name);
+            saveStorage(STORAGE_KEYS.customCategories, state.customCategories);
+          }
+          saveStorage(STORAGE_KEYS.menu, state.menu);
+          renderCategoryBar();
+          renderMenuGrid();
+          if (state.view === 'settings') renderSettings();
+          updateMenuCloudStatus('Cloud Synced');
+          if (!silent) showToast(`Loaded ${json.menu.length} menu items from Google Sheets`, 'success');
+          return true;
+        }
+        if (!silent) showToast('No cloud menu found — click again after updating Apps Script', 'info');
+        return false;
+      } catch (err) {
+        if (!silent) showToast(`Could not load cloud menu: ${err.message}`, 'info');
+        return false;
+      }
     }
 
  function getPairedDrinkEstimate(drinkItem, drinkSelections) {
@@ -2406,7 +2625,7 @@ function jsonOut(obj) {
  function renderDrinkPairingSection() {
  const box = document.getElementById('mod-drink-pairing');
  const item = state.currentModItem;
- if (!box || !item || state.editingCartIndex !== null || !FOOD_PROMO_CATS.includes(item.category)) {
+ if (!box || !item || state.editingCartIndex !== null || !isFoodPromoCategory(item.category)) {
  if (box) {
  box.classList.add('hidden');
  box.innerHTML = '';
@@ -2420,7 +2639,7 @@ function jsonOut(obj) {
  ? 'Weekday: Selected tea/soda/juice FREE · Coffee/Milk 50% off'
  : 'Weekend: 50% off any drink';
 
- const catButtons = DRINK_CATS.map(cat => {
+ const catButtons = getAllDrinkCategories().map(cat => {
  const active = state.pairedDrinkCat === cat;
  return `<button type="button" data-pair-cat="${escapeHTML(cat)}" class="touch-btn min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${active ? 'bg-[#B57B43] text-white border-[#B57B43]' : 'bg-[#FCFBF8] text-[#4A504C] border-[#E5DED1] hover:border-[#B57B43]'}">${escapeHTML(cat)}</button>`;
  }).join('');
@@ -2745,7 +2964,9 @@ function jsonOut(obj) {
 
     function getItemStation(line) {
       if (!line) return 'kitchen';
-      if (DRINK_CATS.includes(line.category)) return 'bar';
+      const customCat = getCustomCatObj(line.category);
+      if (customCat && customCat.station) return customCat.station;
+      if (isDrinkCategory(line.category)) return 'bar';
       if (
         SANDWICH_BAR_CATS.includes(line.category)
         || line.itemId === 'ric-2'
@@ -3185,12 +3406,13 @@ function jsonOut(obj) {
  btn.className = `sum-filter-btn touch-btn min-h-[34px] px-3 py-1 rounded-lg text-xs font-bold transition-colors ${active ? 'bg-[#1E3A2F] text-white' : 'bg-[#F4F0E8] text-[#4A504C] hover:bg-[#E5DED1]'}`;
  });
 
- const orderedCats = CATEGORIES.filter(c => byCat[c]).concat(Object.keys(byCat).filter(c => !CATEGORIES.includes(c)));
+ const allCats = getAllCategories();
+      const orderedCats = allCats.filter(c => byCat[c]).concat(Object.keys(byCat).filter(c => !allCats.includes(c)));
  const filteredCats = orderedCats.filter(cat => {
  if (f === 'ALL') return true;
  if (f === 'FOOD') return getItemGroupEn(cat) === 'Food';
  if (f === 'COFFEE') return cat === 'COFFEE';
- if (f === 'OTHER_DRINKS') return DRINK_CATS.includes(cat) && cat !== 'COFFEE';
+ if (f === 'OTHER_DRINKS') return isDrinkCategory(cat) && cat !== 'COFFEE';
  if (f === 'ADD ON') return cat === 'ADD ON';
  return true;
  });
@@ -3277,7 +3499,8 @@ function jsonOut(obj) {
  const { byCat } = getDailyItemBreakdown(validOrders);
  const headers = ['Date', 'Group', 'Category', 'ItemName', 'Qty', 'Unit', 'Revenue(HKD)'];
  const csvLines = [headers.join(',')];
- const orderedCats = CATEGORIES.filter(c => byCat[c]).concat(Object.keys(byCat).filter(c => !CATEGORIES.includes(c)));
+ const allCats = getAllCategories();
+      const orderedCats = allCats.filter(c => byCat[c]).concat(Object.keys(byCat).filter(c => !allCats.includes(c)));
  orderedCats.forEach(cat => {
  const cData = byCat[cat];
  const unit = getItemUnit(cat);
@@ -3373,11 +3596,50 @@ function jsonOut(obj) {
 
  const filterSel = document.getElementById('settings-menu-cat-filter');
  const prevVal = filterSel.value || 'ALL';
- filterSel.innerHTML = `<option value="ALL">All Categories (${state.menu.length})</option>` + CATEGORIES.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
- filterSel.value = prevVal;
+ const allCats = getAllCategories();
+      filterSel.innerHTML = `<option value="ALL">All Categories (${state.menu.length})</option>` + allCats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+      filterSel.value = (prevVal === 'ALL' || allCats.includes(prevVal)) ? prevVal : 'ALL';
 
- const editCatSel = document.getElementById('edit-item-cat');
- editCatSel.innerHTML = CATEGORIES.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+      const editCatSel = document.getElementById('edit-item-cat');
+      editCatSel.innerHTML = allCats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+
+      const customBar = document.getElementById('settings-custom-cats-bar');
+      if (customBar) {
+        if (state.customCategories.length === 0) {
+          customBar.classList.add('hidden');
+          customBar.classList.remove('flex');
+          customBar.innerHTML = '';
+        } else {
+          customBar.classList.remove('hidden');
+          customBar.classList.add('flex');
+          customBar.innerHTML = '<span class="text-[#6C726D] font-semibold mr-1">Custom categories:</span>' + state.customCategories.map(c => {
+            const stLabel = c.station === 'bar' ? 'Bar' : (c.station === 'sandwich' ? 'Sandwich Bar' : 'Kitchen Bar');
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EBF1EE] text-[#1E3A2F] font-bold">
+              <span>${escapeHTML(c.name)}</span>
+              <span class="text-[10px] font-normal opacity-80">(${stLabel})</span>
+              <button type="button" data-del-custom-cat="${escapeHTML(c.name)}" class="ml-0.5 text-[#B43F3F] hover:opacity-75 font-black" title="Remove category">×</button>
+            </span>`;
+          }).join('');
+          customBar.querySelectorAll('[data-del-custom-cat]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const name = btn.dataset.delCustomCat;
+              const usedCount = state.menu.filter(m => m.category === name).length;
+              if (usedCount > 0) {
+                showToast(`Cannot delete "${name}" — ${usedCount} item(s) still use it`, 'error');
+                return;
+              }
+              state.customCategories = state.customCategories.filter(c => c.name !== name);
+              saveStorage(STORAGE_KEYS.customCategories, state.customCategories);
+              if (state.activeCategory === name) state.activeCategory = 'ALL';
+              renderCategoryBar();
+              renderSettings();
+              renderMenuGrid();
+              syncMenuToCloud(true);
+              showToast(`Deleted category "${name}"`, 'info');
+            });
+          });
+        }
+      }
 
  renderSettingsMenuTable();
  }
@@ -3416,9 +3678,10 @@ function jsonOut(obj) {
  askConfirm('Delete Menu Item', `Are you sure you want to delete "${itemPrimaryName(it)}"?`, () => {
  state.menu = state.menu.filter(x => x.id !== it.id);
  saveStorage(STORAGE_KEYS.menu, state.menu);
- renderSettings();
- renderMenuGrid();
- showToast('Menu item deleted', 'info');
+              renderSettings();
+              renderMenuGrid();
+              syncMenuToCloud(true);
+              showToast('Menu item deleted', 'info');
  });
  });
  });
@@ -3428,7 +3691,7 @@ function jsonOut(obj) {
  const isNew = !itemId;
  document.getElementById('menu-edit-title').textContent = isNew ? 'Add Menu Item' : 'Edit Menu Item';
  const item = isNew
- ? { id: '', category: CATEGORIES[0], nameZh: '', nameEn: '', desc: '', price: 48, weekendOnly: false, available: true }
+ ? { id: '', category: getAllCategories()[0], nameZh: '', nameEn: '', desc: '', price: 48, weekendOnly: false, available: true }
  : state.menu.find(x => x.id === itemId);
  document.getElementById('edit-item-id').value = item.id;
  document.getElementById('edit-item-cat').value = item.category;
@@ -3764,14 +4027,51 @@ function jsonOut(obj) {
  });
 
  document.getElementById('settings-menu-cat-filter').addEventListener('change', renderSettingsMenuTable);
- document.getElementById('btn-add-menu-item').addEventListener('click', () => openMenuEditModal(null));
+ document.getElementById('btn-sync-menu-cloud').addEventListener('click', async () => {
+        const loaded = await loadMenuFromCloud(false);
+        if (!loaded) await syncMenuToCloud(false);
+      });
+      document.getElementById('btn-add-category').addEventListener('click', () => {
+        document.getElementById('new-cat-name').value = '';
+        document.getElementById('new-cat-type').value = 'food-kitchen';
+        openModal('modal-add-category');
+      });
+      document.getElementById('add-category-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = document.getElementById('new-cat-name').value.trim().toUpperCase().replace(/\s+/g, ' ');
+        if (!raw) return;
+        if (getAllCategories().some(c => c.toUpperCase() === raw)) {
+          showToast(`Category "${raw}" already exists`, 'error');
+          return;
+        }
+        const typeVal = document.getElementById('new-cat-type').value;
+        const map = {
+          'food-kitchen':  { group: 'food', station: 'kitchen' },
+          'food-sandwich': { group: 'food', station: 'sandwich' },
+          'addon-kitchen': { group: 'addon', station: 'kitchen' },
+          'drink-bar':     { group: 'drink', station: 'bar' }
+        };
+        const cfg = map[typeVal] || map['food-kitchen'];
+        state.customCategories.push({ name: raw, group: cfg.group, station: cfg.station });
+        saveStorage(STORAGE_KEYS.customCategories, state.customCategories);
+        closeModal('modal-add-category');
+        renderCategoryBar();
+        renderSettings();
+        const filterSel = document.getElementById('settings-menu-cat-filter');
+        if (filterSel) filterSel.value = raw;
+        renderSettingsMenuTable();
+        syncMenuToCloud(true);
+        showToast(`Added category "${raw}"`, 'success');
+      });
+      document.getElementById('btn-add-menu-item').addEventListener('click', () => openMenuEditModal(null));
  document.getElementById('btn-reset-menu').addEventListener('click', () => {
  askConfirm('Reset Official Menu', 'Restore all 57 official menu items? Custom edits will be overwritten.', () => {
  state.menu = JSON.parse(JSON.stringify(DEFAULT_MENU));
  saveStorage(STORAGE_KEYS.menu, state.menu);
- renderSettings();
- renderMenuGrid();
- showToast('Official menu restored', 'success');
+          renderSettings();
+          renderMenuGrid();
+          syncMenuToCloud(true);
+          showToast('Official menu restored', 'success');
  });
  });
  document.getElementById('menu-edit-form').addEventListener('submit', (e) => {
@@ -3796,9 +4096,11 @@ function jsonOut(obj) {
  }
  saveStorage(STORAGE_KEYS.menu, state.menu);
  closeModal('modal-menu-edit');
- renderSettings();
- renderMenuGrid();
- showToast('Menu item saved', 'success');
+ renderCategoryBar();
+        renderSettings();
+        renderMenuGrid();
+        syncMenuToCloud(true);
+        showToast('Menu item saved', 'success');
  });
 
  document.getElementById('btn-reset-queue').addEventListener('click', () => {
@@ -3843,6 +4145,7 @@ function jsonOut(obj) {
  updateSyncStatusUI();
  bindEvents();
  safeIcons();
+      loadMenuFromCloud(true);
  }
 
  function safeInit() {
